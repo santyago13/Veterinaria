@@ -6,8 +6,7 @@ function App() {
       <header>
         <Navbar />
       </header>
-      <main>
-        <h1>ComWeb13</h1>
+      <main className="min-h-screen bg-gradient-to-t from-slate-900 to-purple-900">
       </main>
     </>
   );
