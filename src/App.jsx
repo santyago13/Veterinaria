@@ -1,4 +1,5 @@
 import Navbar from "./components/Navbar";
+import Formulario  from "./components/Formulario";  
 
 function App() {
   return (
@@ -6,7 +7,8 @@ function App() {
       <header>
         <Navbar />
       </header>
-      <main className="min-h-screen bg-gradient-to-t from-slate-900 to-purple-900">
+      <main>
+       <Formulario/>
       </main>
     </>
   );

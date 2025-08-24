@@ -4,13 +4,13 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="bg-base-200 shadow-md">
+    <nav className="bg-white shadow-md">
       <div className="container mx-auto flex flex-col lg:flex-row lg:justify-between lg:items-center p-4">
         <div className="flex justify-between items-center">
           {/* Logo con degradado */}
           <a
             href="#"
-            className="text-2xl font-bold bg-gradient-to-t from-purple-600 to-fuchsia-900 bg-clip-text text-transparent"
+            className="text-2xl font-bold bg-gradient-to-t from-sky-400 to-sky-600 bg-clip-text text-transparent"
           >
             Veterinaria
           </a>
@@ -21,17 +21,17 @@ const Navbar = () => {
             onClick={() => setMenuOpen(!menuOpen)}
           >
             <span
-              className={`block h-1 w-full bg-gradient-to-t from-purple-600 to-fuchsia-900 rounded transform transition duration-300 ${
+              className={`block h-1 w-full bg-gradient-to-t from-sky-400 to-sky-600 rounded transform transition duration-300 ${
                 menuOpen ? "rotate-45 translate-y-3" : ""
               }`}
             ></span>
             <span
-              className={`block h-1 w-full bg-gradient-to-t from-purple-600 to-fuchsia-900 rounded transition duration-300 ${
+              className={`block h-1 w-full bg-gradient-to-t from-sky-400 to-sky-600 rounded transition duration-300 ${
                 menuOpen ? "opacity-0" : ""
               }`}
             ></span>
             <span
-              className={`block h-1 w-full bg-gradient-to-t from-purple-600 to-fuchsia-900 rounded transform transition duration-300 ${
+              className={`block h-1 w-full bg-gradient-to-t from-sky-400 to-sky-600 rounded transform transition duration-300 ${
                 menuOpen ? "-rotate-45 -translate-y-3" : ""
               }`}
             ></span>
@@ -45,22 +45,22 @@ const Navbar = () => {
           }`}
         >
           <li className="py-2 lg:py-0 px-4 lg:px-0">
-            <a href="#" className="text-white block">
+            <a href="#" className="text-black block">
               Inicio
             </a>
           </li>
           <li className="py-2 lg:py-0 px-4 lg:px-0">
-            <a href="#" className="text-white block">
+            <a href="#" className="text-black block">
               Servicios
             </a>
           </li>
           <li className="py-2 lg:py-0 px-4 lg:px-0">
-            <a href="#" className="text-white block">
+            <a href="#" className="text-black block">
               Acerca
             </a>
           </li>
           <li className="py-2 lg:py-0 px-4 lg:px-0">
-            <a href="#" className="text-white block">
+            <a href="#" className="text-black block">
               Contacto
             </a>
           </li>
