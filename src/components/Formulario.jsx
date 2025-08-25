@@ -1,22 +1,59 @@
 import CardSystem from "./CardSystem";
+import { use, useEffect, useState } from "react";
+import Mascota from "../ClassPet";
 
 const Formulario = () => {
+  const mascotasLocalStorage = JSON.parse(localStorage.getItem("petKey")) || [];
+  const [pet, setPet] = useState(mascotasLocalStorage);
+  const [nombreMascota, setNombreMascota] = useState("");
+  const [nombreDuenio, setNombreDuenio] = useState("");
+  const [fecha, setFecha] = useState("");
+  const [hora, setHora] = useState("");
+  const [sintomas, setSintomas] = useState("");
+  const [id, setId] = useState("");
+
+  const handleSubmit = (data) => {
+    data.preventDefault();
+    //crear una nueva mascota
+    const nuevaMascota = new Mascota(
+      nombreMascota,
+      nombreDuenio,
+      fecha,
+      hora,
+      sintomas,
+      id
+    );
+    setPet([...pet, nuevaMascota]);
+    console.log(nuevaMascota);
+  };
+
+  const borrarMascota = (idCard) => {
+    const mascotaFiltrada = pet.filter((itemCard) => itemCard.id !== idCard);
+    setPet(mascotaFiltrada);
+  };
+
+  useEffect(() => {
+    localStorage.setItem("petKey", JSON.stringify(pet));
+  }, [pet]);
+
   return (
     <>
       <div className="bg-white w-90 shadow-sm mx-auto mt-10 rounded-xl py-4">
         <h1 className="text-center text-2xl font-bold text-black mb-4 bg-gradient-to-t from-sky-400 to-sky-600 bg-clip-text text-transparent">
           Formulario
         </h1>
-        <form>
+        <form onSubmit={handleSubmit}>
           <div className="mb-2 px-4">
             <label className="block text-gray-400 font-semibold">
               Nombre de la mascota
             </label>
             <input
+              value={nombreMascota}
+              onChange={(data) => setNombreMascota(data.target.value)}
               required
               type="text"
               placeholder="Ej: Firulais"
-              className="w-full border border-gray-300 rounded px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-100 text-black"
+              className="input bg-white w-full border border-gray-300 rounded px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-100 text-black"
             />
           </div>
           <div className="mb-2 px-4">
@@ -24,26 +61,32 @@ const Formulario = () => {
               Nombre del dueño
             </label>
             <input
+              value={nombreDuenio}
+              onChange={(data) => setNombreDuenio(data.target.value)}
               required
               type="text"
               placeholder="Ej: Santiago Robledo"
-              className="w-full border border-gray-300 rounded px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-100 text-black"
+              className="input bg-white w-full border border-gray-300 rounded px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-100 text-black"
             />
           </div>
           <div className="mb-2 px-4">
             <label className="block text-gray-400 font-semibold">Fecha</label>
             <input
+              value={fecha}
+              onChange={(data) => setFecha(data.target.value)}
               required
               type="date"
-              className="w-full border border-gray-300 rounded px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-100 text-black"
+              className="input w-full bg-white border border-gray-300 rounded px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-100 text-black"
             />
           </div>
           <div className="mb-2 px-4">
             <label className="block text-gray-400 font-semibold">Hora</label>
             <input
+              value={hora}
+              onChange={(data) => setHora(data.target.value)}
               required
               type="time"
-              className="w-full border border-gray-300 rounded px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-100 text-black"
+              className="input bg-white w-full border border-gray-300 rounded px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-100 text-black"
             />
           </div>
           <div className="mb-2 px-4">
@@ -51,10 +94,12 @@ const Formulario = () => {
               Sintomas
             </label>
             <textarea
+              value={sintomas}
+              onChange={(data) => setSintomas(data.target.value)}
               required
               style={{ resize: "none" }}
               placeholder="Describa los síntomas"
-              className="w-full border border-gray-300 rounded px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-100 text-black"
+              className="w-full textarea bg-white border border-gray-300 rounded px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-100 text-black"
             />
           </div>
           <button
@@ -66,7 +111,7 @@ const Formulario = () => {
         </form>
       </div>
       <div>
-        <CardSystem/>
+        <CardSystem propPet={pet} borrarMascota={borrarMascota} />
       </div>
     </>
   );
