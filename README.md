@@ -8,7 +8,7 @@ Se utiliza **HTML** y **CSS**, junto con **Tailwind CSS** y **DaisyUI** para la 
 ---
 
 👉 Podés ver el proyecto en vivo acá:  
-[🔗 Ver aplicación desplegada]()  
+[🔗 Ver aplicación desplegada](https://veterinariareactt.netlify.app/)  
 
 ---
 
