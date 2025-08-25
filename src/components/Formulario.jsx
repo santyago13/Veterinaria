@@ -1,6 +1,7 @@
 import CardSystem from "./CardSystem";
 import { use, useEffect, useState } from "react";
 import Mascota from "../ClassPet";
+import Swal from "sweetalert2";
 
 const Formulario = () => {
   const mascotasLocalStorage = JSON.parse(localStorage.getItem("petKey")) || [];
@@ -24,12 +25,40 @@ const Formulario = () => {
       id
     );
     setPet([...pet, nuevaMascota]);
-    console.log(nuevaMascota);
+    Swal.fire({
+      title: "Consulta Creada",
+      icon: "success",
+      background: "#f8fafc", // fondo de la alerta (claro)
+      color: "#000000ff", // 
+      confirmButtonColor: "#38bdf8", // celeste
+    });
   };
 
   const borrarMascota = (idCard) => {
-    const mascotaFiltrada = pet.filter((itemCard) => itemCard.id !== idCard);
-    setPet(mascotaFiltrada);
+    Swal.fire({
+      title: "Estas seguro?",
+      text: "No puedes deshacer estos cambios!",
+      icon: "warning",
+      iconColor: "#d33",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#38bdf8",
+      confirmButtonText: "Si, Borrar!",
+      cancelButtonText: "No, Cancelar!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const mascotaFiltrada = pet.filter(
+          (itemCard) => itemCard.id !== idCard
+        );
+        setPet(mascotaFiltrada);
+        Swal.fire({
+          title: "Eliminado!",
+          text: "Tu consulta ha sido eliminada",
+          icon: "success",
+          confirmButtonColor: "#38bdf8", // celeste
+        });
+      }
+    });
   };
 
   useEffect(() => {
