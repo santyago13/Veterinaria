@@ -22,7 +22,7 @@ const Footerr = () => {
 
         {/* Información tuya */}
         <p className="font-bold">
-          Santiago C.
+          Santiago Robledo.
           <br />
           Desarrollador web y aficionado a la programación
         </p>
